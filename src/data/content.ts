@@ -37,27 +37,31 @@ export const disciplinas = [
     nombre: "Jiu-Jitsu para todos",
     descripcion:
       "Desde principiantes hasta competidores avanzados. Aprende las tecnicas fundamentales del Brazilian Jiu-Jitsu en un ambiente respetuoso y de camaraderia.",
-    icono: "🥋",
+    // REFERENCIA: imagen temporal — reemplazar con foto real
+    imagen: "/images/disciplinas/jjt-todos.jpg",
   },
   {
     id: "jjt-femenino",
     nombre: "Jiu-Jitsu femenino",
     descripcion:
       "Clases pensadas para mujeres: tecnica, autodefensa y comunidad. Espacio seguro y de empoderamiento.",
-    icono: "💪",
+    // REFERENCIA: imagen temporal — reemplazar con foto real
+    imagen: "/images/disciplinas/jjt-femenino.jpg",
   },
   {
     id: "jjt-ninos",
     nombre: "Jiu-Jitsu para ninos",
     descripcion: `Clases para ninos. PENDIENTE: rango de edades. Valores, disciplina y tecnica desde chicos.`,
-    icono: "⭐",
+    // REFERENCIA: imagen temporal — reemplazar con foto real
+    imagen: "/images/disciplinas/jjt-ninos.jpg",
   },
   {
     id: "kickboxing",
     nombre: "Kickboxing",
     descripcion:
       "Kickboxing con profesor propio y horario independiente. Cardio, coordinacion y tecnica de golpes.",
-    icono: "🥊",
+    // REFERENCIA: imagen temporal — reemplazar con foto real
+    imagen: "/images/disciplinas/kickboxing.jpg",
   },
 ];
 
@@ -240,7 +244,15 @@ export const faq = [
 
 export const galeria = {
   titulo: "Galeria",
-  fotos: [] as { src: string; alt: string }[],
+  // REFERENCIA: imagenes temporales de Unsplash — reemplazar con fotos reales de la academia
+  fotos: [
+    { src: "/images/galeria/foto-1.jpg", alt: "Entrenamiento de Jiu-Jitsu en Recoleta" },
+    { src: "/images/galeria/foto-2.jpg", alt: "Clase de Jiu-Jitsu" },
+    { src: "/images/galeria/foto-3.jpg", alt: "Tecnica de Jiu-Jitsu" },
+    { src: "/images/galeria/foto-4.jpg", alt: "Entrenamiento en el tatami" },
+    { src: "/images/galeria/foto-5.jpg", alt: "Sesion de entrenamiento" },
+    { src: "/images/galeria/foto-6.jpg", alt: "Detalles del dojo" },
+  ] as { src: string; alt: string }[],
 };
 
 export const jsonLd = {

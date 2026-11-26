@@ -27,15 +27,40 @@ public/
     atletas/
 ```
 
+## Paleta de colores (variables en globals.css — cambiar en un solo lugar)
+- Fondo oscuro: carbon #111111
+- Superficie oscura (tarjetas): #1A1A1A
+- Texto sobre oscuro: hueso #F2F0EB
+- Texto secundario sobre oscuro: #F2F0EB/65
+- Secciones claras (Horarios, Planes, Disciplinas, FAQ): gris calido #ECEAE5
+- Tarjetas sobre claro: #F6F5F1 con borde fino #D8D6D1
+- Texto sobre claro: #1A1A1A
+- Boton principal: bg-[#F2F0EB] text-[#111111]
+- Boton secundario: border border-[#F2F0EB]/40 text-[#F2F0EB]
+- PROHIBIDO: bg-black, bg-white, text-black, text-white como fondos/textos principales
+- WhatsApp verde (#25D366) solo en boton flotante
+- Transiciones suaves entre secciones con degradados de 32px
+
+## Reglas mobile (prioridad maxima)
+- Titulos: font-size con clamp(), letter-spacing 0.02em, line-height 1.1
+- Parrafos: minimo 16px, max ~65 caracteres por linea, interlineado comodo
+- Botones y links: minimo 44x44px (botones principales: 52px alto)
+- Horarios: tarjetas en mobile (<640px), tabla en tablet+
+- Menu hamburguesa: pantalla completa con scroll lock (overflow hidden en body)
+- Boton WhatsApp: 52px, safe-area iPhone, se oculta al ver #contacto
+- Sin scroll horizontal en 320, 360, 390, 412px
+- prefers-reduced-motion respetado
+- Iconos: lucide-react (SVG, gratis), no emojis
+- Imagenes disciplinas: una imagen por tarjeta
+
 ## Decisiones de diseno
-- Fondo negro como base; secciones Horarios y Planes en blanco
-- Variables de color en tailwind.config.ts (facilmente cambiables)
-- Mobile-first; botones minimo 44px; sin scroll horizontal
+- Mobile-first; sin scroll horizontal
 - Hero: foto grande + "Jiu-Jitsu de barrio" + 2 botones (WhatsApp y Ver horarios)
-- Boton flotante WhatsApp siempre visible en mobile
-- Menu hamburguesa en mobile
-- Animaciones suaves (transition, no motion pesado)
+- Boton flotante WhatsApp solo en mobile, se oculta en #contacto
+- Menu hamburguesa en mobile: pantalla completa
+- Animaciones suaves (transition), prefers-reduced-motion respetado
 - Tipografias: Anton (titulos) + Inter (cuerpo)
+- Imagenes de referencia: Unsplash (licencia libre), en public/images/CREDITOS.md
 
 ## Decisiones SEO
 - Idioma: es-CL
