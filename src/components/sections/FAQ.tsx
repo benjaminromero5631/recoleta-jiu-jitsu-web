@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AnimateIn from "@/components/ui/AnimateIn";
 import { faq } from "@/data/content";
 
 function FAQItem({ pregunta, respuesta, index }: { pregunta: string; respuesta: string; index: number }) {
@@ -40,24 +41,27 @@ export default function FAQ() {
     <>
       <section id="faq" className="py-20 px-4 bg-[#ECEAE5]">
         <div className="max-w-3xl mx-auto">
-          <h2
-            className="font-heading text-[#1A1A1A] uppercase mb-4"
-            style={{ fontSize: "clamp(2rem, 6vw, 3rem)", letterSpacing: "0.02em", lineHeight: 1.1 }}
-          >
-            Preguntas frecuentes
-          </h2>
-          <div className="w-12 h-0.5 bg-[#1A1A1A]/30 mb-12" aria-hidden="true" />
+          <AnimateIn>
+            <h2
+              className="font-heading text-[#1A1A1A] uppercase mb-4"
+              style={{ fontSize: "clamp(2rem, 6vw, 3rem)", letterSpacing: "0.02em", lineHeight: 1.1 }}
+            >
+              Preguntas frecuentes
+            </h2>
+            <div className="w-12 h-0.5 bg-[#1A1A1A]/30 mb-12" aria-hidden="true" />
+          </AnimateIn>
 
-          <div>
-            {faq.map((item, i) => (
-              <FAQItem key={i} pregunta={item.pregunta} respuesta={item.respuesta} index={i} />
-            ))}
-          </div>
+          <AnimateIn delay={80}>
+            <div>
+              {faq.map((item, i) => (
+                <FAQItem key={i} pregunta={item.pregunta} respuesta={item.respuesta} index={i} />
+              ))}
+            </div>
+          </AnimateIn>
         </div>
       </section>
 
-      {/* Transicion FAQ → Contacto */}
-      <div className="h-8 bg-gradient-to-b from-[#ECEAE5] to-[#111111]" aria-hidden="true" />
+      <div className="h-16 bg-gradient-to-b from-[#ECEAE5] to-[#111111]" aria-hidden="true" />
     </>
   );
 }

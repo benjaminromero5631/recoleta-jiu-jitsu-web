@@ -73,6 +73,8 @@ export const profesores = [
     rol: "Jefe de academia",
     bio: "PENDIENTE: breve biografia del Mestre Matias Hernandez.",
     foto: "/images/profesores/matias-hernandez.jpg",
+    // REFERENCIA: imagen de ambiente temporal — reemplazar con foto real
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-1.jpg",
     destacado: true,
   },
   {
@@ -82,6 +84,7 @@ export const profesores = [
     rol: "Instructor",
     bio: "",
     foto: "/images/profesores/placeholder.jpg",
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-2.jpg",
     destacado: false,
   },
   {
@@ -91,6 +94,7 @@ export const profesores = [
     rol: "Instructor",
     bio: "",
     foto: "/images/profesores/placeholder.jpg",
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-3.jpg",
     destacado: false,
   },
   {
@@ -100,6 +104,7 @@ export const profesores = [
     rol: "Instructor",
     bio: "",
     foto: "/images/profesores/placeholder.jpg",
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-1.jpg",
     destacado: false,
   },
   {
@@ -109,6 +114,7 @@ export const profesores = [
     rol: "Instructor",
     bio: "",
     foto: "/images/profesores/placeholder.jpg",
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-2.jpg",
     destacado: false,
   },
   {
@@ -118,6 +124,7 @@ export const profesores = [
     rol: "Instructor Kickboxing",
     bio: "",
     foto: "/images/profesores/placeholder.jpg",
+    imagenAmbiente: "/images/profesores-ambiente/ambiente-3.jpg",
     destacado: false,
   },
 ];
@@ -252,6 +259,7 @@ export const galeria = {
     { src: "/images/galeria/foto-4.jpg", alt: "Entrenamiento en el tatami" },
     { src: "/images/galeria/foto-5.jpg", alt: "Sesion de entrenamiento" },
     { src: "/images/galeria/foto-6.jpg", alt: "Detalles del dojo" },
+    { src: "/images/galeria/foto-7.jpg", alt: "Guantes de kickboxing" },
   ] as { src: string; alt: string }[],
 };
 

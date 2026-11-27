@@ -1,14 +1,46 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { nav, siteConfig } from "@/data/content";
+
+function useActiveSection() {
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const ids = nav.map((n) => n.href.replace("#", "")).filter(Boolean);
+    const observers: IntersectionObserver[] = [];
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) setActive(id); },
+        { rootMargin: "-40% 0px -55% 0px" }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
+
+  return active;
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const active = useActiveSection();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 60);
+      if (y > 100) setHidden(y > lastScrollY.current);
+      lastScrollY.current = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -20,33 +52,47 @@ export default function Header() {
 
   const closeMenu = () => setOpen(false);
 
+  const navDesktop = nav.filter((i) => i.href !== "#clase-gratis");
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-[#111111]/95 backdrop-blur-sm shadow-lg" : "bg-transparent"
-        }`}
+          scrolled ? "bg-[#111111]/95 backdrop-blur-sm shadow-sm" : "bg-transparent"
+        } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <a
             href="#inicio"
             onClick={closeMenu}
-            className="font-heading text-lg text-[#F2F0EB] uppercase tracking-wider min-h-[44px] flex items-center"
+            className="font-heading text-lg text-[#F2F0EB] uppercase tracking-wider min-h-[44px] flex items-center whitespace-nowrap shrink-0"
           >
             {siteConfig.nombre}
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex gap-6" aria-label="Navegacion principal">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm text-[#F2F0EB]/70 hover:text-[#F2F0EB] transition-colors duration-200 uppercase tracking-wide min-h-[44px] flex items-center"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav className="hidden lg:flex gap-0 items-center" aria-label="Navegacion principal">
+            {navDesktop.map((item) => {
+              const id = item.href.replace("#", "");
+              const isActive = active === id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`text-xs px-3 min-h-[44px] flex items-center uppercase tracking-wide transition-colors duration-200 whitespace-nowrap ${
+                    isActive ? "text-[#F2F0EB]" : "text-[#F2F0EB]/60 hover:text-[#F2F0EB]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            <a
+              href="#clase-gratis"
+              className="ml-3 text-xs font-bold uppercase tracking-wider px-4 min-h-[44px] flex items-center border border-[#F2F0EB]/30 text-[#F2F0EB] hover:bg-[#F2F0EB]/10 transition-colors whitespace-nowrap"
+            >
+              Clase gratis
+            </a>
           </nav>
 
           {/* Hamburger */}
@@ -70,7 +116,7 @@ export default function Header() {
         }`}
         aria-hidden={!open}
       >
-        <nav className="flex flex-col px-4 pt-4" aria-label="Navegacion movil">
+        <nav className="flex flex-col px-4 pt-4 overflow-y-auto" aria-label="Navegacion movil">
           {nav.map((item) => (
             <a
               key={item.href}

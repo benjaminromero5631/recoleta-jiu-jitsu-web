@@ -1,3 +1,4 @@
+import AnimateIn from "@/components/ui/AnimateIn";
 import { siteConfig } from "@/data/content";
 
 export default function Contacto() {
@@ -11,17 +12,18 @@ export default function Contacto() {
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 5rem)" }}
     >
       <div className="max-w-6xl mx-auto">
-        <h2
-          className="font-heading text-[#F2F0EB] uppercase mb-4"
-          style={{ fontSize: "clamp(2rem, 6vw, 3rem)", letterSpacing: "0.02em", lineHeight: 1.1 }}
-        >
-          Contacto
-        </h2>
-        <div className="w-12 h-0.5 bg-[#F2F0EB]/30 mb-12" aria-hidden="true" />
+        <AnimateIn>
+          <h2
+            className="font-heading text-[#F2F0EB] uppercase mb-4"
+            style={{ fontSize: "clamp(2rem, 6vw, 3rem)", letterSpacing: "0.02em", lineHeight: 1.1 }}
+          >
+            Contacto
+          </h2>
+          <div className="w-12 h-0.5 bg-[#F2F0EB]/30 mb-12" aria-hidden="true" />
+        </AnimateIn>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
-          {/* Info */}
-          <div>
+          <AnimateIn delay={80}>
             <address className="not-italic space-y-6">
               <div>
                 <p className="text-[#F2F0EB]/40 text-xs uppercase tracking-widest mb-1">Direccion</p>
@@ -52,10 +54,9 @@ export default function Contacto() {
                 </div>
               </div>
             </address>
-          </div>
+          </AnimateIn>
 
-          {/* Mapa */}
-          <div>
+          <AnimateIn delay={160}>
             <p className="text-[#F2F0EB]/40 text-xs uppercase tracking-widest mb-2">Ubicacion</p>
             {siteConfig.googleMapsUrl.startsWith("http") ? (
               <iframe
@@ -76,7 +77,7 @@ export default function Contacto() {
                 </p>
               </div>
             )}
-          </div>
+          </AnimateIn>
         </div>
 
         <div className="mt-16 pt-6 border-t border-[#F2F0EB]/10 text-[#F2F0EB]/30 text-xs text-center">

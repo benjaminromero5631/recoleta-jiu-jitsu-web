@@ -1,5 +1,6 @@
 import Header from "@/components/ui/Header";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import ReadingProgress from "@/components/ui/ReadingProgress";
 import Hero from "@/components/sections/Hero";
 import Historia from "@/components/sections/Historia";
 import Disciplinas from "@/components/sections/Disciplinas";
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <>
       <JsonLd />
+      <ReadingProgress />
       <Header />
       <main>
         <Hero />

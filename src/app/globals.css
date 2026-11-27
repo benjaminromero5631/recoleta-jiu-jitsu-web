@@ -14,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,4 +39,9 @@ body {
 :focus-visible {
   outline: 2px solid #F2F0EB;
   outline-offset: 2px;
+}
+
+/* Filtro uniforme para todas las imágenes de referencia Unsplash */
+.img-reference {
+  filter: grayscale(100%) contrast(1.1);
 }
